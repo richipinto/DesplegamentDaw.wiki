@@ -9,10 +9,6 @@ Configuració del maquinari assignat a VMware:
 | **Memòria RAM** | 4 GB |
 | **Processadors** | 2 nuclis |
 | **Disc dur (SCSI)** | 40 GB |
-| **Adaptador de xarxa** | NAT |
-| **Controlador USB** | Present |
-| **Targeta de so** | Detecció automàtica |
-| **Pantalla** | Detecció automàtica |
 
 ## Instal·lació del Sistema Operatiu
 
