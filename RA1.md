@@ -13,7 +13,7 @@ Configuració del maquinari assignat a VMware:
 ## Instal·lació del Sistema Operatiu
 
 1. **Xarxa i Proxy:** Deixa la configuració de xarxa per DHCP i continua sense proxy (La ip la posaré després).
-2. **Disc:** Accepta el particionat per defecte.
+2. **Disc:** Acceptar el particionat per defecte.
 3. **Configuració del perfil:**
    * **Your name:** `Ricardo Pinto Mendes`
    * **Your server's name:** `rpinto`
@@ -24,10 +24,10 @@ Configuració del maquinari assignat a VMware:
 
 ## Configuració de Xarxa Estàtica (Netplan)
 
-1. Edita el fitxer de configuració de xarxa:
+1. Editar el fitxer de configuració de xarxa:
    ```bash
    sudo nano /etc/netplan/50-cloud-init.yaml
-2. Aplica la següent configuració estàtica per a la interfície `ens33`:
+2. Aplicar la següent configuració estàtica per a la interfície `ens33`:
 
 > ### 📄 `/etc/netplan/00-installer-config.yaml`
 > ```yaml
@@ -48,11 +48,11 @@ Configuració del maquinari assignat a VMware:
 >           - 8.8.8.8
 > ```
 
-3. Aplica els canvis:
+3. Aplicar els canvis:
    ```bash
    sudo netplan apply
    ```
 
-4. Comprova la connexió remota per SSH des de l'equip amfitrió:
+4. Comprovar la connexió remota per SSH des de l'equip amfitrió:
    ```bash
    ssh rpinto-server@192.168.202.130
