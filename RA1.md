@@ -1,5 +1,19 @@
 # Pt3 - Instal·lació del sistema operatiu Ubuntu Server + Docker
 
+## Informació de la Màquina Virtual
+
+Configuració del maquinari assignat a VMware:
+
+| Component | Configuració |
+| :--- | :--- |
+| **Memòria RAM** | 4 GB |
+| **Processadors** | 2 nuclis |
+| **Disc dur (SCSI)** | 40 GB |
+| **Adaptador de xarxa** | NAT |
+| **Controlador USB** | Present |
+| **Targeta de so** | Detecció automàtica |
+| **Pantalla** | Detecció automàtica |
+
 ## Instal·lació del Sistema Operatiu
 
 1. **Xarxa i Proxy:** Deixa la configuració de xarxa per DHCP i continua sense proxy (La ip la posaré després).
