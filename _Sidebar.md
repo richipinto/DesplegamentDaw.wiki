@@ -1,6 +1,6 @@
 * 🏠 [Home](Home)
 * 📄 [RA1](RA1)
-   * 🐧 [[Pt3 - Instal·lació del sistema operatiu Ubuntu Server + Docker]]
+   * 🐧 [Pt3 - Instal·lació Ubuntu Server + Docker](RA1#pt3---installaci-del-sistema-operatiu-ubuntu-server--docker)
 * 📄 [RA2](RA2)
 * 📄 [RA3](RA3)
 * 📄 [RA4](RA4)
