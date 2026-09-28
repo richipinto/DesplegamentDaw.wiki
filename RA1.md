@@ -1,4 +1,4 @@
-# Pt3- Instal·lació del sistema operatiu Ubuntu Server + Docker
+# Pt3 - Instal·lació del sistema operatiu Ubuntu Server + Docker
 
 ## Instal·lació del Sistema Operatiu
 
