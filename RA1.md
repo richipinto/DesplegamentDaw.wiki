@@ -29,7 +29,7 @@ Configuració del maquinari assignat a VMware:
    sudo nano /etc/netplan/50-cloud-init.yaml
 2. Aplica la següent configuració estàtica per a la interfície `ens33`:
 
-> ### 📄 `/etc/netplan/50-cloud-init.yaml`
+> ### 📄 `/etc/netplan/00-installer-config.yaml`
 > ```yaml
 > network:
 >   version: 2
