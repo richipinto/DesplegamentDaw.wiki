@@ -56,3 +56,27 @@ Configuració del maquinari assignat a VMware:
 4. Comprovar la connexió remota per SSH des de l'equip amfitrió:
    ```bash
    ssh rpinto-server@192.168.202.130
+## Instal·lació de Docker Engine
+
+Instal·lació de Docker Engine i Docker Compose a través del repositori oficial d'Ubuntu.
+
+### 1. Neteja de paquets previs
+Comprovació i eliminació de possibles paquets conflictius o no oficials:
+```bash
+sudo apt remove $(dpkg --get-selections docker.io docker-compose docker-compose-v2 docker-doc docker-buildx podman-docker containerd runc | cut -f1)
+```
+
+### 2. Configuració del repositori oficial
+Instal·lació dels certificats necessaris, descàrrega de la clau GPG oficial i registre del repositori APT:
+```bash
+# Instal·lar eines i dependències bàsiques
+sudo apt update
+sudo apt install -y ca-certificates curl
+
+# Registrar la clau GPG de Docker
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL [https://download.docker.com/linux/ubuntu/gpg](https://download.docker.com/linux/ubuntu/gpg) -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+
+# Afegir la font del repositori
+sudo tee /etc/apt/sources.list.d/docker.sources <<EOF "${UBUNTU_CODENAME:-$VERSION_CODENAME}") ### $(. $(dpkg $USER && --print-architecture) -aG -y /etc/apt/keyrings/docker.asc /etc/os-release 3. 4. 5. Afegir Architectures: CLI, Components: Docker, EOF Execució Instal·lació Permisos Signed-By: Suites: Types: URIs: Verificació ``` ```` ```bash `docker` `sudo`: actual al amb apt components connectors containerd containerd.io contenidor de deb del descàrrega dimoni dimoni: docker docker-buildx-plugin docker-ce docker-ce-cli docker-compose-plugin echo el els funcionament grup hello-world https://download.docker.com/linux/ubuntu i imatge install interactuar interfície l'execució l'usuari la motor necessaris: newgrp oficial per poder post-instal·lació privilegis prova run sense stable sudo update usermod validar>
