@@ -131,7 +131,7 @@ Contingut del fitxer `yml`:
 
 ### 3. Posada en marxa i verificació
 
-Aixecar el contenidor en segon pla (*detached mode*):
+Aixecar el contenidor en segon pla:
 
 ```bash
 docker compose up -d
@@ -152,14 +152,11 @@ Per desplegar la pàgina web al servidor Nginx mitjançant el volum compartit:
 1. **Connexió per SFTP amb FileZilla:**
    * **Servidor:** `sftp://192.168.202.130`
    * **Nom d'usuari:** `rpinto-server`
-   * **Contrasenya:** *(la teva contrasenya)*
+   * **Contrasenya:**
    * **Port:** `22`
 
 2. **Pujada dels fitxers:**
    * Des de l'equip local es transfereix el fitxer `index.html` cap al directori remot `/opt/nginx-server/html`.
 
 3. **Comprovació al navegador:**
-   * S'accedeix a la URL `http://192.168.202.130` des del navegador amfitrió per verificar que Nginx serveix correctament el document HTML allotjat al volum persistent.
-```
-
----
+   * S'accedeix a la URL `http://192.168.202.130` des del navegador per verificar que Nginx serveix correctament el document HTML.
