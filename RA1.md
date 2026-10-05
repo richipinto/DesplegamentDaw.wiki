@@ -80,3 +80,65 @@ sudo chmod a+r /etc/apt/keyrings/docker.asc
 
 # Afegir la font del repositori
 sudo tee /etc/apt/sources.list.d/docker.sources <<EOF "${UBUNTU_CODENAME:-$VERSION_CODENAME}") ### $(. $(dpkg $USER && --print-architecture) -aG -y /etc/apt/keyrings/docker.asc /etc/os-release 3. 4. 5. Afegir Architectures: CLI, Components: Docker, EOF Execució Instal·lació Permisos Signed-By: Suites: Types: URIs: Verificació ``` ```` ```bash `docker` `sudo`: actual al amb apt components connectors containerd containerd.io contenidor de deb del descàrrega dimoni dimoni: docker docker-buildx-plugin docker-ce docker-ce-cli docker-compose-plugin echo el els funcionament grup hello-world https://download.docker.com/linux/ubuntu i imatge install interactuar interfície l'execució l'usuari la motor necessaris: newgrp oficial per poder post-instal·lació privilegis prova run sense stable sudo update usermod validar>
+```
+# Pt4 - Instal·lar servidor web Nginx
+
+
+Passos per configurar i aixecar un servei web Nginx amb persistència de dades local mitjançant Docker Compose.
+
+---
+
+### 1. Preparació de l'entorn de treball
+
+Creació de l'estructura de directoris a `/opt` per allotjar la configuració i els fitxers web:
+
+```bash
+# Crear el directori del projecte i accedir-hi
+sudo mkdir -p /opt/nginx-server
+cd /opt/nginx-server
+
+# Crear el directori per al contingut HTML
+sudo mkdir -p html
+```
+
+---
+
+### 2. Configuració de Docker Compose
+
+Creació del fitxer de definició del servei:
+
+```bash
+sudo nano docker-compose.yml
+```
+
+Contingut del fitxer `yml`:
+
+> ### 📄 `docker-compose.yml`
+> ```yaml
+> services:
+>   web:
+>     image: nginx:latest
+>     container_name: nginx-web
+>     ports:
+>       - "80:80"
+>       - "443:443"
+>     restart: always
+>     volumes:
+>       - ./html:/usr/share/nginx/html
+> ```
+
+---
+
+### 3. Posada en marxa i verificació
+
+Aixecar el contenidor en segon pla (*detached mode*):
+
+```bash
+docker compose up -d
+```
+
+Comprovació de l'estat del contenidor en execució:
+
+```bash
+docker compose ps
+```
