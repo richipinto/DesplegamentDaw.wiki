@@ -152,7 +152,7 @@ Per desplegar la pàgina web al servidor Nginx mitjançant el volum compartit:
 1. **Connexió per SFTP amb FileZilla:**
    * **Servidor:** `sftp://192.168.202.130`
    * **Nom d'usuari:** `rpinto-server`
-   * **Contrasenya:**
+   * **Contrasenya**
    * **Port:** `22`
 
 2. **Pujada dels fitxers:**
