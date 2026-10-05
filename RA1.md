@@ -142,3 +142,24 @@ Comprovació de l'estat del contenidor en execució:
 ```bash
 docker compose ps
 ```
+
+---
+
+### 4. Publicació de Contingut Web (SFTP)
+
+Per desplegar la pàgina web al servidor Nginx mitjançant el volum compartit:
+
+1. **Connexió per SFTP amb FileZilla:**
+   * **Servidor:** `sftp://192.168.202.130`
+   * **Nom d'usuari:** `rpinto-server`
+   * **Contrasenya:** *(la teva contrasenya)*
+   * **Port:** `22`
+
+2. **Pujada dels fitxers:**
+   * Des de l'equip local es transfereix el fitxer `index.html` cap al directori remot `/opt/nginx-server/html`.
+
+3. **Comprovació al navegador:**
+   * S'accedeix a la URL `http://192.168.202.130` des del navegador amfitrió per verificar que Nginx serveix correctament el document HTML allotjat al volum persistent.
+```
+
+---
