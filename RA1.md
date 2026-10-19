@@ -163,7 +163,7 @@ Per desplegar la pàgina web al servidor Nginx mitjançant el volum compartit:
 
 # Pt5 - Instal·lar Portainer
 
-Desplegament de l'eina de gestió gràfica Portainer CE mitjançant Docker Compose.
+Desplegament de l'eina de gestió gràfica Portainer mitjançant Docker Compose.
 
 ---
 
@@ -233,7 +233,7 @@ docker logs portainer | grep setup_token
 
 ### 4. Configuració inicial des del navegador
 
-1. Accedeix mitjançant el navegador a través de connexió segura HTTPS:
+1. Accedir mitjançant el navegador a través de connexió segura HTTPS:
    ```text
    [https://192.168.202.130:9000]
    ```
