@@ -160,3 +160,83 @@ Per desplegar la pàgina web al servidor Nginx mitjançant el volum compartit:
 
 3. **Comprovació al navegador:**
    * S'accedeix a la URL `http://192.168.202.130` des del navegador per verificar que Nginx serveix correctament el document HTML.
+
+# Pt5 - Instal·lar Portainer
+
+Desplegament de l'eina de gestió gràfica Portainer CE mitjançant Docker Compose.
+
+---
+
+### 1. Preparació de l'entorn de treball
+
+Creació del directori destinat a Portainer:
+
+```bash
+# Crear el directori i accedir-hi
+sudo mkdir -p /opt/portainer
+cd /opt/portainer
+```
+
+---
+
+### 2. Configuració de Docker Compose
+
+Creació del fitxer de definició del servei:
+
+```bash
+sudo nano docker-compose.yml
+```
+
+Contingut del fitxer `docker-compose.yml`:
+
+> ### 📄 `docker-compose.yml`
+> ```yaml
+> services:
+>   portainer:
+>     image: portainer/portainer-ce:latest
+>     container_name: portainer
+>     restart: always
+>     ports:
+>       - "9443:9443"
+>       - "8000:8000"
+>       - "9000:9000"
+>     volumes:
+>       - /var/run/docker.sock:/var/run/docker.sock
+>       - portainer_data:/data
+>
+> volumes:
+>   portainer_data:
+>     driver: local
+> ```
+
+**Explicació dels volums configurats:**
+* `/var/run/docker.sock:/var/run/docker.sock`: Socket local de Docker. Proporciona accés directe al dimoni per gestionar contenidors, imatges i xarxes des de la interfície gràfica.
+* `portainer_data:/data`: Volum persistent gestionat per Docker on s'emmagatzemen les dades d'usuaris, claus i configuracions internes de Portainer.
+
+---
+
+### 3. Posada en marxa i obtenció del Token
+
+Aixecar el contenidor:
+
+```bash
+docker compose up -d
+```
+
+Per completar el registre inicial, Portainer requereix un *setup token* de seguretat generat durant l'arrencada. Per obtenir-lo des dels registres:
+
+```bash
+docker logs portainer | grep setup_token
+```
+
+---
+
+### 4. Configuració inicial des del navegador
+
+1. Accedeix mitjançant el navegador a través de connexió segura HTTPS:
+   ```text
+   [https://192.168.202.130:9000]
+   ```
+2. Definir l'usuari administrador inicial (`admin`) i la contrasenya.
+3. Introduir el **Setup token** obtingut prèviament .
+4. Clicar a **Create user** per finalitzar la configuració inicial de l'entorn.
