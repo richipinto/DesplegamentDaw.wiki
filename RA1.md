@@ -79,7 +79,7 @@ sudo curl -fsSL [https://download.docker.com/linux/ubuntu/gpg](https://download.
 sudo chmod a+r /etc/apt/keyrings/docker.asc
 
 # Afegir la font del repositori
-sudo tee /etc/apt/sources.list.d/docker.sources <<EOF "${UBUNTU_CODENAME:-$VERSION_CODENAME}") ### $(. $(dpkg $USER && --print-architecture) -aG -y /etc/apt/keyrings/docker.asc /etc/os-release 3. 4. 5. Afegir Architectures: CLI, Components: Docker, EOF Execució Instal·lació Permisos Signed-By: Suites: Types: URIs: Verificació ``` ```` ```bash `docker` `sudo`: actual al amb apt components connectors containerd containerd.io contenidor de deb del descàrrega dimoni dimoni: docker docker-buildx-plugin docker-ce docker-ce-cli docker-compose-plugin echo el els funcionament grup hello-world https://download.docker.com/linux/ubuntu i imatge install interactuar interfície l'execució l'usuari la motor necessaris: newgrp oficial per poder post-instal·lació privilegis prova run sense stable sudo update usermod validar>
+sudo tee /etc/apt/sources.list.d/docker.sources <<EOF "${UBUNTU_CODENAME:-$VERSION_CODENAME}") ### $(. $(dpkg $USER && --print-architecture) -aG -y /etc/apt/keyrings/docker.asc /etc/os-release 3. 4. 5. Afegir Architectures: CLI, Components: Docker, EOF Execució Instal·lació Permisos Signed-By: Suites: Types: URIs: Verificació ``` ```` ```bash `docker` `sudo`: actual al amb apt components connectors containerd containerd.io contenidor de deb del descàrrega domini: docker docker-buildx-plugin docker-ce docker-ce-cli docker-compose-plugin echo el els funcionament grup hello-world https://download.docker.com/linux/ubuntu i imatge install interactuar interfície l'execució l'usuari la motor necessaris: newgrp oficial per poder post-instal·lació privilegis prova run sense stable sudo update usermod validar>
 ```
 # Pt4 - Instal·lar servidor web Nginx
 
@@ -210,7 +210,7 @@ Contingut del fitxer `docker-compose.yml`:
 > ```
 
 **Explicació dels volums configurats:**
-* `/var/run/docker.sock:/var/run/docker.sock`: Socket local de Docker. Proporciona accés directe al dimoni per gestionar contenidors, imatges i xarxes des de la interfície gràfica.
+* `/var/run/docker.sock:/var/run/docker.sock`: Socket local de Docker. Proporciona accés directe al domini per gestionar contenidors, imatges i xarxes des de la interfície gràfica.
 * `portainer_data:/data`: Volum persistent gestionat per Docker on s'emmagatzemen les dades d'usuaris, claus i configuracions internes de Portainer.
 
 ---
