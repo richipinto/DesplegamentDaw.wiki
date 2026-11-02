@@ -235,7 +235,7 @@ docker logs portainer | grep setup_token
 
 1. Accedir mitjançant el navegador a través de connexió segura HTTPS:
    ```text
-   [https://192.168.202.130:9000]
+   https://192.168.202.1:9443
    ```
 2. Definir l'usuari administrador inicial (`admin`) i la contrasenya.
 3. Introduir el **Setup token** obtingut prèviament .
