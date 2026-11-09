@@ -3,6 +3,7 @@
    * 🐧 [Pt3 - Instal·lació Ubuntu Server + Docker](RA1#pt3---installaci-del-sistema-operatiu-ubuntu-server--docker)
    * 🐧 [Pt4 - Instal·lar servidor web Nginx](RA1#pt4---installar-servidor-web-nginx)
    * 🐧 [Pt5 - Instal·lar Portainer](RA1#pt5---installar-portainer)
+   * 🐧 [Pt6 - Instal·lar MySQL + phpMyAdmin + Crear xarxa](RA1#pt6---installar-mysql--phpmyadmin--crear-xarxa)
 * 📄 [RA2](RA2)
 * 📄 [RA3](RA3)
 * 📄 [RA4](RA4)
