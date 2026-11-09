@@ -240,3 +240,59 @@ docker logs portainer | grep setup_token
 2. Definir l'usuari administrador inicial (`admin`) i la contrasenya.
 3. Introduir el **Setup token** obtingut prèviament .
 4. Clicar a **Create user** per finalitzar la configuració inicial de l'entorn.
+
+---
+
+# Pt6 - Instal·lar MySQL + phpMyAdmin + Crear xarxa
+
+En aquesta pràctica s'ha creat una xarxa interna de Docker mitjançant la interfície de Portainer per comunicar un servidor de base de dades MySQL i una interfície web de phpMyAdmin.
+
+---
+
+## 1. Creació de la xarxa (BD_network)
+
+1. En el menú lateral de Portainer, s'ha accedit a **Networks** i s'ha premut a **+ Add network**.
+2. **Name:** `BD_network`
+3. **Driver:** `bridge`
+4. S'ha premut el botó **Create the network**.
+
+---
+
+## 2. Configuració del contenidor MySQL (mysql-container)
+
+1. Des de la secció **Containers** > **+ Add container**, s'han configurat els paràmetres principals:
+   * **Name:** `mysql-container`
+   * **Image:** `mysql:latest`
+   * **Network ports configuration:** Host `3306` $\rightarrow$ Container `3306`
+2. A la secció inferior (**Advanced container settings**):
+   * **Volumes:** S'ha mapejat la ruta interna `/var/lib/mysql` cap a un volum de tipus **Volume** anomenat `mysql_data`.
+   * **Network:** S'ha seleccionat la xarxa personalitzada `BD_network`.
+   * **Env (Environment variables):**
+     * `MYSQL_ROOT_PASSWORD`: `la_teva_contrasenya_root_molt_segura`
+     * `MYSQL_DATABASE`: `my_database`
+   * **Restart policy:** `Always`
+3. S'ha premut el botó **Deploy the container**.
+
+---
+
+## 3. Configuració del contenidor phpMyAdmin (phpmyadmin)
+
+1. Tornant a **Containers** > **+ Add container**, s'ha configurat el segon servei:
+   * **Name:** `phpmyadmin`
+   * **Image:** `phpmyadmin/phpmyadmin`
+   * **Network ports configuration:** Host `8080` $\rightarrow$ Container `80`
+2. A la secció inferior (**Advanced container settings**):
+   * **Network:** S'ha seleccionat la mateixa xarxa `BD_network`.
+   * **Env (Environment variables):**
+     * `PMA_HOST`: `mysql-container` *(apuntant directament al Name del contenidor MySQL)*
+     * `PMA_PORT`: `3306`
+   * **Restart policy:** `Always`
+3. S'ha premut el botó **Deploy the container**.
+
+---
+
+## 4. Comprovació d'accés i funcionament
+
+1. S'ha accedit des del navegador web a l'adreça `http://192.168.202.130:8080`.
+2. S'ha iniciat sessió amb l'usuari `root` i la contrasenya definida (`la_teva_contrasenya_root_molt_segura`).
+3. S'ha verificat la connexió correcta amb el servidor MySQL i la presència de la base de dades `my_database` creada automàticament al menú lateral esquerre de phpMyAdmin.
