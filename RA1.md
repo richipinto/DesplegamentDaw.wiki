@@ -26,7 +26,7 @@ Configuració del maquinari assignat a VMware:
 
 1. Editar el fitxer de configuració de xarxa:
    ```bash
-   sudo nano /etc/netplan/50-cloud-init.yaml
+   sudo nano /etc/netplan/00-installer-config.yaml
 2. Aplicar la següent configuració estàtica per a la interfície `ens33`:
 
 > ### 📄 `/etc/netplan/00-installer-config.yaml`
