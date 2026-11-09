@@ -268,7 +268,7 @@ En aquesta pràctica s'ha creat una xarxa interna de Docker mitjançant la inter
    * **Volumes:** S'ha mapejat la ruta interna `/var/lib/mysql` cap a un volum de tipus **Volume** anomenat `mysql_data`.
    * **Network:** S'ha seleccionat la xarxa personalitzada `BD_network`.
    * **Env (Environment variables):**
-     * `MYSQL_ROOT_PASSWORD`: `contrasenya`
+     * `MYSQL_ROOT_PASSWORD`: `la_meva_contrasenya_root_molt_segura`
      * `MYSQL_DATABASE`: `my_database`
    * **Restart policy:** `Always`
 3. S'ha premut el botó **Deploy the container**.
@@ -300,10 +300,24 @@ Per permetre la comunicació entre el servidor web Nginx previ i la nova xarxa:
 3. A l'apartat **Join a network**, s'ha seleccionat la xarxa `BD_network` al desplegable.
 4. S'ha premut el botó **Join Network** per vincular el contenidor a la xarxa.
 
+<img src="https://github.com/user-attachments/assets/8d4c8b1e-7068-4683-a42a-9e748069a72e" width="650" alt="Connect Networks" />
+
 ---
 
-## 5. Comprovació d'accés i funcionament
+## 5. Verificació de la xarxa i contenidors connectats
+
+S'ha Accedit als detalls de la xarxa `BD_network` des del menú **Networks** per comprovar que tots tres contenidors estan connectats correctament a la mateixa subxarxa (`172.20.0.0/16`):
+
+* `phpmyadmin` (IP `172.20.0.3/16`)
+* `mysql-container` (IP `172.20.0.2/16`)
+* `nginx-web` (IP `172.20.0.4/16`)
+
+<img src="https://github.com/user-attachments/assets/3182f5ab-5c39-430a-8a55-473b762f992f" width="650" alt="Connected Networks" />
+
+---
+
+## 6. Comprovació d'accés i funcionament
 
 1. S'ha accedit des del navegador web a l'adreça `http://192.168.202.130:8080`.
-2. S'ha iniciat sessió amb l'usuari `root` i la contrasenya definida (`contrasenya`).
+2. S'ha iniciat sessió amb l'usuari `root` i la contrasenya definida (`la_meva_contrasenya_root_molt_segura`).
 3. S'ha verificat la connexió correcta amb el servidor MySQL i la presència de la base de dades `my_database` creada automàticament al menú lateral esquerre de phpMyAdmin.
