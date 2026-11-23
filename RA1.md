@@ -321,3 +321,150 @@ S'ha Accedit als detalls de la xarxa `BD_network` des del menú **Networks** per
 1. S'ha accedit des del navegador web a l'adreça `http://192.168.202.130:8080`.
 2. S'ha iniciat sessió amb l'usuari `root` i la contrasenya definida (`la_meva_contrasenya_root_molt_segura`).
 3. S'ha verificat la connexió correcta amb el servidor MySQL i la presència de la base de dades `my_database` creada automàticament al menú lateral esquerre de phpMyAdmin.
+
+---
+
+## 🐧 Pt8 - Instal·lar PHP
+
+En aquesta pràctica despleguem l'aplicació web completa (frontend i backend de prova) integrant tots els contenidors treballats anteriorment (**Nginx**, **PHP-FPM**, **MySQL** i **phpMyAdmin**) dins d'una mateixa xarxa Docker (`BD_network`), creem el nostre usuari a la base de dades i verifiquem l'accés mitjançant el formulari d'inici de sessió.
+
+---
+
+### 1. Arquitectura i estructura de directoris al servidor
+
+S'han organitzat els fitxers al servidor (`/opt/`) separant la part pública (frontend) del codi de servidor (backend PHP) i protegint les credencials de la base de dades fora de l'arrel web:
+
+```text
+/opt/
+├── nginx-server/
+│   ├── docker-compose.yml
+│   ├── default.conf
+│   └── html/               # Frontend (index.html, css/, js/)
+└── php/
+    ├── Dockerfile
+    ├── docker-compose.yml
+    ├── .env                # Credencials de la BD (permisos chmod 600)
+    └── src/                # Backend PHP (login.php, me.php, logout.php, includes/)
+```
+
+---
+
+### 2. Creació de l'usuari a la base de dades
+
+Mitjançant **phpMyAdmin** (`http://192.168.202.130:8080`) s'ha creat la base de dades `app_db` i s'ha donat d'alta l'usuari **`ricardo`** dins de la taula `usuarios` (amb contrasenya xifrada mitjançant `bcrypt`).
+
+<img width="200" height="170" alt="image" src="https://github.com/user-attachments/assets/374b9aca-cd85-45ff-aaa9-367f2fab05d7" />
+
+---
+
+### 3. Configuració i desplegament de PHP-FPM (`/opt/php`)
+
+Per permetre que PHP es connecti amb el contenidor de MySQL, s'ha creat un `Dockerfile` personalitzat amb les extensions `pdo_mysql` i `mysqli`, juntament amb el fitxer `.env` protegit (`chmod 600`) i el `docker-compose.yml`:
+
+**`/opt/php/Dockerfile`**
+```dockerfile
+FROM php:8.3-fpm
+RUN docker-php-ext-install pdo pdo_mysql mysqli
+```
+
+**`/opt/php/.env`** (`chmod 600 /opt/php/.env`)
+```env
+DB_HOST=mysql-container
+DB_NAME=app_db
+DB_USER=app_user
+DB_PASS=********
+```
+
+**`/opt/php/docker-compose.yml`**
+```yaml
+services:
+  php:
+    build:
+      context: .
+    container_name: php-fpm
+    restart: always
+    env_file:
+      - .env
+    volumes:
+      - ./src:/var/www/backend
+    networks:
+      - bd_net
+
+networks:
+  bd_net:
+    name: BD_network
+    external: true
+```
+
+Desplegament del servei:
+```bash
+cd /opt/php
+sudo docker compose up -d
+```
+
+---
+
+### 4. Configuració del servidor invers Nginx (`/opt/nginx-server`)
+
+S'ha actualitzat **Nginx** perquè serveixi el frontend estàtic des de `/usr/share/nginx/html` i redirigeixi les peticions `/api/` cap al contenidor `php-fpm` pel port `9000`:
+
+**`/opt/nginx-server/docker-compose.yml`**
+```yaml
+services:
+  web:
+    image: nginx:latest
+    container_name: nginx-web
+    ports:
+      - "80:80"
+      - "443:443"
+    restart: always
+    volumes:
+      - ./html:/usr/share/nginx/html:ro
+      - ../php/src:/var/www/backend:ro
+      - ./default.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - bd_net
+
+networks:
+  bd_net:
+    name: BD_network
+    external: true
+```
+
+**`/opt/nginx-server/default.conf`**
+```nginx
+server {
+    listen 80;
+    root /usr/share/nginx/html;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    location /api/ {
+        alias /var/www/backend/;
+        try_files $uri =404;
+
+        location ~ \.php$ {
+            fastcgi_pass php-fpm:9000;
+            include fastcgi_params;
+            fastcgi_param SCRIPT_FILENAME $request_filename;
+        }
+    }
+}
+```
+
+Recreació del contenidor amb els nous canvis:
+```bash
+cd /opt/nginx-server
+sudo docker compose up -d --force-recreate
+```
+
+---
+
+### 5. Comprovació de funcionament (Inici de sessió)
+
+Accedint des del navegador a `http://192.168.202.130`, s'inicia sessió amb l'usuari **`ricardo`** creat a la base de dades i es verifica que el sistema retorna el missatge de benvinguda correctament:
+
+<img width="349" height="194" alt="image" src="https://github.com/user-attachments/assets/7a80ea9a-446b-4ae8-a1f2-3bba5c2f82fd" />
