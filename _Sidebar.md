@@ -4,6 +4,7 @@
    * 🐧 [Pt4 - Instal·lar servidor web Nginx](RA1#pt4---installar-servidor-web-nginx)
    * 🐧 [Pt5 - Instal·lar Portainer](RA1#pt5---installar-portainer)
    * 🐧 [Pt6 - Instal·lar MySQL + phpMyAdmin + Crear xarxa](RA1#pt6---installar-mysql--phpmyadmin--crear-xarxa)
+   * 🐧 [Pt7 - Instal·lar PHP](https://github.com/richipinto/DesplegamentDaw/wiki/RA1#-pt7---installar-php)
 * 📄 [RA2](RA2)
 * 📄 [RA3](RA3)
 * 📄 [RA4](RA4)
