@@ -324,7 +324,7 @@ S'ha Accedit als detalls de la xarxa `BD_network` des del menú **Networks** per
 
 ---
 
-## 🐧 Pt8 - Instal·lar PHP
+## 🐧 Pt7 - Instal·lar PHP
 
 En aquesta pràctica despleguem l'aplicació web completa (frontend i backend de prova) integrant tots els contenidors treballats anteriorment (**Nginx**, **PHP-FPM**, **MySQL** i **phpMyAdmin**) dins d'una mateixa xarxa Docker (`BD_network`), creem el nostre usuari a la base de dades i verifiquem l'accés mitjançant el formulari d'inici de sessió.
 
